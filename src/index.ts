@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { KV } from './kv'
 import { CONFIG_LINKS } from './config'
 
-const app = new Hono()
+const app = new Hono<{ Bindings: CloudflareBindings }>()
 
 app.get('/', async (c) => {
   await KV(c, 'views:home', { log: true })
